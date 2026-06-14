@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-app">
+            <h1>🌤️ Weather App</h1>
+            
+            <div class="search-box">
+                <form id="weatherForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            placeholder="Enter city name..." 
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Loading...
+            </div>
+
+            <div id="error" class="error" style="display: none;"></div>
+
+            <div id="weatherContainer" class="weather-container" style="display: none;">
+                <div class="weather-header">
+                    <h2 id="cityName"></h2>
+                    <p id="weatherDate"></p>
+                </div>
+
+                <div class="weather-main">
+                    <div class="weather-icon-container">
+                        <div id="weatherIcon" class="weather-icon">☀️</div>
+                    </div>
+                    <div class="weather-info-main">
+                        <div class="temperature">
+                            <span id="temperature"></span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-description">
+                            <p id="weatherDescription"></p>
+                            <p id="weatherDetail" class="detail"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="fas fa-thermometer-half"></i>
+                        <div>
+                            <p class="detail-label">Feels Like</p>
+                            <p class="detail-value" id="feelsLike"></p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-droplets"></i>
+                        <div>
+                            <p class="detail-label">Humidity</p>
+                            <p class="detail-value" id="humidity"></p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <p class="detail-label">Wind Speed</p>
+                            <p class="detail-value" id="windSpeed"></p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-gauge"></i>
+                        <div>
+                            <p class="detail-label">Pressure</p>
+                            <p class="detail-value" id="pressure"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="welcome" class="welcome-message" style="display: block;">
+                <p>👋 Enter a city name to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

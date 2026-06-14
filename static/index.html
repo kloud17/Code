@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card">
+      <h1>Modern Calculator</h1>
+      <div class="inputs">
+        <label>
+          First number
+          <input type="number" id="valueA" value="0" step="any" />
+        </label>
+        <label>
+          Second number
+          <input type="number" id="valueB" value="0" step="any" />
+        </label>
+      </div>
+      <div class="operations">
+        <button data-op="add">+</button>
+        <button data-op="subtract">−</button>
+        <button data-op="multiply">×</button>
+        <button data-op="divide">÷</button>
+      </div>
+      <div class="result-panel">
+        <p id="expression">Enter values and choose an operation.</p>
+        <p class="result" id="result">0</p>
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
